@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02050d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sudzai">
+<title>Sudzai AI</title>
+<style>
+:root{--bg:#02050d;--b:#00c8ff;--t:#d6f4ff;--d:#6f93a8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 30%,#0a1a3a,var(--bg) 70%);color:var(--t);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;overflow:hidden;color-scheme:dark}
+.s{position:absolute;left:0;right:0;top:0;height:var(--vh,100%);display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.s.on{display:flex}
+.brand{font-size:13px;letter-spacing:.5em;color:var(--b);text-shadow:0 0 12px var(--b);text-align:center}
+.gr{margin-top:12px;font-size:21px;font-weight:200;letter-spacing:.2em;text-align:center}
+.st{margin-top:8px;font-size:11px;letter-spacing:.3em;color:var(--d);text-align:center}
+.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2dffb0;box-shadow:0 0 10px #2dffb0;margin-right:8px}
+#ck{font-size:32px;font-weight:100;letter-spacing:.15em;text-align:center;margin-top:8px;text-shadow:0 0 14px rgba(0,200,255,.7)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.chip{font-size:9px;letter-spacing:.18em;padding:6px 10px;border-radius:20px;color:var(--b);border:1px solid rgba(0,200,255,.3);background:rgba(0,120,255,.1)}
+.cw{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+canvas{width:min(86vw,38dvh);height:min(86vw,38dvh)}
+.btn{font:inherit;font-size:13px;letter-spacing:.2em;color:var(--t);padding:15px 12px;background:rgba(10,40,90,.35);border:1px solid rgba(0,200,255,.45);border-radius:14px;box-shadow:0 0 16px rgba(0,160,255,.18)}
+.btn:active{transform:scale(.97)}.btn.p{background:linear-gradient(135deg,rgba(0,120,255,.55),rgba(0,200,255,.35));border-color:var(--b);color:#fff}
+.btn.x{border-color:rgba(255,90,90,.6);color:#ff9c9c}
+.menu{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:10px}.row .btn{flex:1}
+.bk{align-self:flex-start;background:none;border:0;color:var(--b);font:inherit;font-size:13px;letter-spacing:.2em;padding:6px 0}
+.ti{font-size:14px;letter-spacing:.45em;color:var(--b);margin:2px 0 6px}
+.log{flex:1;min-height:0;width:100%;max-width:520px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;white-space:pre-wrap}
+.m.j{align-self:flex-start;background:rgba(0,120,255,.16);border:1px solid rgba(0,200,255,.4)}
+.m.u{align-self:flex-end;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.cp{width:100%;max-width:520px;display:flex;gap:8px;padding-top:8px}
+input[type=text],select{font:inherit;font-size:16px;color:var(--t);padding:13px 14px;border-radius:14px;background:rgba(10,40,90,.4);border:1px solid rgba(0,200,255,.45);outline:none;min-width:0}
+.cp input{flex:1}
+.ib{width:50px;border-radius:14px;border:1px solid var(--b);background:rgba(0,160,255,.3);color:#fff;font-size:18px}
+.ib.on{animation:mp 1.2s infinite;background:rgba(0,200,255,.6)}
+@keyframes mp{0%{box-shadow:0 0 0 0 rgba(0,200,255,.7)}100%{box-shadow:0 0 0 22px rgba(0,200,255,0)}}
+.pn{width:100%;max-width:420px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
+.pn>*{flex-shrink:0}
+.f{display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.3em;color:var(--d)}
+.f input[type=text],.f select{width:100%}
+.l{flex-direction:row;align-items:center;justify-content:space-between}
+.mem{padding:10px 12px;border-radius:12px;background:rgba(0,120,255,.12);border:1px solid rgba(0,200,255,.3);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px}
+.mem span{flex:1;word-break:break-word}
+.nt{font-size:11px;color:var(--d);line-height:1.5;word-break:break-word}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(0,200,255,.3)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0a6cff,#00c8ff)}
+</style></head><body>
+
+<div id="home" class="s on">
+ <div class="brand">SUDZAI AI</div><div id="gr" class="gr"></div>
+ <div class="st"><i></i>ALL SYSTEMS ONLINE</div><div id="ck"></div>
+ <div class="chips"><span class="chip" id="cAI">AI: BASIC MODE</span><span class="chip" id="cV">VOICE: …</span><span class="chip" id="cM">MEMORY: 0</span></div>
+ <div class="cw"><canvas id="c1" width="600" height="600"></canvas></div>
+ <div class="menu">
+  <button class="btn p" id="start">START CONVERSATION</button>
+  <button class="btn" data-go="chat">TEXT CHAT</button>
+  <div class="row"><button class="btn" data-go="mem">MEMORY</button><button class="btn" data-go="set">SETTINGS</button></div>
+ </div>
+</div>
+
+<div id="chat" class="s">
+ <button class="bk" data-go="home">‹ BACK</button><div class="ti">SUDZAI AI</div>
+ <div class="cw" style="flex:0 0 22dvh"><canvas id="c2" width="600" height="600" style="width:22dvh;height:22dvh"></canvas></div>
+ <div id="vs" class="nt" style="min-height:16px;text-align:center"></div>
+ <div id="log" class="log"></div>
+ <div class="cp"><input id="in" type="text" placeholder="Speak to Sudzai…" enterkeyhint="send" autocomplete="off" autocorrect="off">
+  <button id="mic" class="ib" aria-label="Microphone">🎙</button><button id="go" class="ib" aria-label="Send">➤</button></div>
+</div>
+
+<div id="mem" class="s">
+ <button class="bk" data-go="home">‹ BACK</button><div class="ti">MEMORY</div>
+ <div class="pn">
+  <div class="cp" style="padding:0"><input id="mi" type="text" placeholder="e.g. I prefer short answers"><button id="ma" class="ib">+</button></div>
+  <div id="ml" style="display:flex;flex-direction:column;gap:8px"></div>
+  <p class="nt">Say or type “remember that…” in chat to save something, or “forget …” to remove it. Notes shape every AI reply and stay on this iPhone only.</p>
+  <button id="mx" class="btn small">COPY BACKUP</button>
+  <button id="mr" class="btn small">RESTORE BACKUP</button>
+  <button id="mc" class="btn x">DELETE ALL MEMORIES</button>
+ </div>
+</div>
+
+<div id="set" class="s">
+ <button class="bk" data-go="home">‹ BACK</button><div class="ti">SETTINGS</div>
+ <div class="pn">
+  <label class="f">AI MODEL<select id="smod">
+   <option value="Qwen2.5-0.5B-Instruct">Light: Qwen 0.5B (≈0.6 GB)</option>
+   <option value="Llama-3.2-1B-Instruct">Balanced: Llama 1B (≈1 GB)</option>
+  </select></label>
+  <button id="ai" class="btn p">DOWNLOAD &amp; ACTIVATE AI</button>
+  <div class="bar"><i id="bar"></i></div><div id="ais" class="nt">AI isn’t downloaded yet. Basic mode is active. Use Wi‑Fi; keep Safari open until it finishes.</div>
+  <label class="f">YOUR NAME<input id="sn" type="text" maxlength="30"></label>
+  <label class="f">ADDRESS ME AS<input id="sa" type="text" maxlength="20"></label>
+  <label class="f">VOICE<select id="sv"></select></label>
+  <div class="f l"><span>SPEAK REPLIES</span><input id="ss" type="checkbox"></div>
+  <div class="f l"><span>KEEP LISTENING AFTER REPLY</span><input id="sk" type="checkbox"></div>
+  <button id="sc" class="btn">CLEAR CHAT HISTORY</button>
+  <p class="nt">Everything stays on this iPhone. Speech recognition is processed by Apple and needs internet.</p>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let S={name:"",addr:"sir",speak:true,keep:true,model:"Qwen2.5-0.5B-Instruct",ai:0,mem:[],chat:[],voice:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("sudzai")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("sudzai",JSON.stringify(S))}catch(e){}};
+const A=()=>S.addr||"sir";
+const pod=()=>{const h=new Date().getHours();return h>=5&&h<12?"morning":h>=12&&h<18?"afternoon":"evening"};
+const vv=window.visualViewport;function fit(){document.documentElement.style.setProperty("--vh",(vv?vv.height:innerHeight)+"px");scrollTo(0,0)}
+if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}addEventListener("resize",fit);fit();
+
+function go(id){stop();document.querySelectorAll(".s").forEach(s=>s.classList.toggle("on",s.id===id));if(id==="mem")rmem();if(id==="chat")scr();chips()}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function tick(){const d=new Date();$("#ck").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("#gr").textContent=("GOOD "+pod()+", "+A()).toUpperCase()}
+setInterval(tick,1000);tick();
+
+/* core */
+const cx2=[$("#c1").getContext("2d"),$("#c2").getContext("2d")];let state="idle",T=0,amp=.15;
+function draw(c){const k=300,s=state;T+=.004;amp+=((s==="speaking"?1:s==="listening"?.5:s==="thinking"?.4:.15)-amp)*.06;
+ const a=amp,p=1+Math.sin(T*8)*.03*(1+a*2);c.clearRect(0,0,600,600);
+ let g=c.createRadialGradient(k,k,10,k,k,280);g.addColorStop(0,`rgba(0,200,255,${.3+a*.3})`);g.addColorStop(.5,"rgba(0,90,255,.12)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,600,600);
+ [[255,2,.25,[60,24]],[225,3,-.45,[4,14]],[190,2,.7,[120,36]],[150,4,-1.1,[2,9]]].forEach(([r,w,sp,d],i)=>{c.save();c.translate(k,k);c.rotate(T*4*sp*(1+a));c.setLineDash(d);c.lineWidth=w;c.strokeStyle=`rgba(0,200,255,${.55-i*.08})`;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.restore()});
+ c.save();c.translate(k,k);c.lineCap="round";c.lineWidth=4;c.strokeStyle="rgba(80,220,255,.9)";
+ for(let i=0;i<72;i++){const an=i/72*6.283,v=s==="speaking"?(Math.sin(T*36+i*.7)+Math.sin(T*21+i*1.9))*.25+.5:.12+Math.sin(T*6+i*.4)*.05,r1=100*p,r2=r1+6+v*55*(.3+a);c.beginPath();c.moveTo(Math.cos(an)*r1,Math.sin(an)*r1);c.lineTo(Math.cos(an)*r2,Math.sin(an)*r2);c.stroke()}c.restore();
+ if(s==="listening")for(let j=0;j<3;j++){const q=(T*2.4+j/3)%1;c.beginPath();c.arc(k,k,100+q*170,0,7);c.strokeStyle=`rgba(0,220,255,${(1-q)*.5})`;c.lineWidth=3;c.stroke()}
+ g=c.createRadialGradient(k,k,0,k,k,85*p);g.addColorStop(0,"#fff");g.addColorStop(.25,"#9defff");g.addColorStop(.6,"rgba(0,170,255,.7)");g.addColorStop(1,"rgba(0,80,255,0)");c.fillStyle=g;c.beginPath();c.arc(k,k,85*p,0,7);c.fill()}
+(function loop(){const on=document.querySelector(".s.on").id;if(on==="home")draw(cx2[0]);else if(on==="chat")draw(cx2[1]);requestAnimationFrame(loop)})();
+const setState=s=>{state=s;$("#mic").classList.toggle("on",s==="listening")};
+const vs=t=>{$("#vs").textContent=t};
+
+/* speech out */
+const syn=window.speechSynthesis;let voices=[],sid=0;
+const sc=v=>(/daniel/i.test(v.name)?100:/arthur|oliver/i.test(v.name)?80:0)+(/en[-_]GB/i.test(v.lang)?50:0)+(/premium|enhanced/i.test(v.name)?20:0);
+function lv(){if(!syn)return;voices=syn.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a));const sel=$("#sv");sel.innerHTML="";sel.add(new Option("Auto (best British voice)",""));voices.forEach(v=>sel.add(new Option(v.name+" ("+v.lang+")",v.name)));sel.value=S.voice||""}
+if(syn){syn.onvoiceschanged=lv;lv();setTimeout(lv,600)}
+let unl=0;function unlock(){if(unl||!syn)return;unl=1;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;syn.speak(u)}catch(e){}}
+document.addEventListener("click",unlock,true);document.addEventListener("touchend",unlock,true);
+function say(t,done){if(!syn||!S.speak||!t){done&&done();return}const id=++sid;syn.cancel();setState("speaking");
+ const parts=(t.match(/[^.!?]+[.!?]*\s*/g)||[t]).map(x=>x.trim()).filter(Boolean);let i=0;
+ const fin=()=>{if(id!==sid)return;sid++;setState("idle");done&&done()};
+ const nx=()=>{if(id!==sid)return;if(i>=parts.length)return fin();const u=new SpeechSynthesisUtterance(parts[i++]);const v=voices.find(x=>x.name===S.voice)||voices[0];if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.pitch=.95;u.onend=nx;u.onerror=fin;syn.speak(u)};setTimeout(nx,80)}
+
+/* speech in (Safari) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,talk=false;
+function listen(){if(!SR){vs("Voice input needs Safari on iOS 14.5+. Type instead.");talk=false;return}
+ if(syn)syn.cancel();stopMic();const r=new SR();rec=r;r.lang="en-GB";r.interimResults=true;r.continuous=false;let got="",fin=0,err="";
+ r.onstart=()=>{if(rec===r){setState("listening");vs("Listening…")}};
+ r.onresult=e=>{if(rec!==r)return;got=Array.from(e.results).map(x=>x[0].transcript).join(" ").trim();vs(got);if(e.results[e.results.length-1].isFinal&&!fin){fin=1;rec=null;try{r.stop()}catch(_){}heard(got)}};
+ r.onerror=e=>{err=e.error||"error"};
+ r.onend=()=>{if(rec!==r)return;rec=null;setState("idle");if(fin)return;if(got){fin=1;heard(got);return}talk=false;
+  vs(err==="not-allowed"||err==="service-not-allowed"?"Mic blocked. Allow Microphone and Speech Recognition for Safari, and turn on Dictation in Settings › General › Keyboard.":err==="network"?"Speech recognition needs internet.":err==="aborted"?"":"I didn’t catch that. Tap 🎙 and try again.")};
+ try{r.start()}catch(e){rec=null;talk=false;vs("Couldn’t start the mic. Tap 🎙 again.")}}
+function stopMic(){const r=rec;rec=null;if(r){try{r.onend=null;r.abort()}catch(e){}}}
+function stop(){sid++;turn++;talk=false;stopMic();if(syn)syn.cancel();try{eng&&busy&&eng.interruptGenerate()}catch(e){}setState("idle")}
+function heard(t){setState("idle");if(/^(stop|goodbye|good bye|that'?s all|never ?mind|stand ?by)\b/i.test(t)){talk=false;const m="Very well, "+A()+". Standing by.";add("u",t);add("j",m);say(m);return}send(t)}
+$("#mic").onclick=()=>{if(state==="listening"||state==="thinking"){stop();vs("");return}talk=true;listen()};
+$("#start").onclick=()=>{go("chat");talk=true;const l="Good "+pod()+", "+A()+". All systems are online. How may I assist you?";const e=bubble("j",l);say(l,()=>{if(talk&&S.keep)listen();else if(talk)vs("Tap 🎙 to speak.")})};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+
+/* chat */
+const log=$("#log");const scr=()=>requestAnimationFrame(()=>log.scrollTop=log.scrollHeight);
+function bubble(r,t){const e=document.createElement("div");e.className="m "+r;e.textContent=t;if(r==="j")e.onclick=()=>say(e.textContent);log.appendChild(e);scr();return e}
+function add(r,t){const e=bubble(r,t);S.chat.push({r,t});S.chat=S.chat.slice(-100);save();chips();return e}
+function render(){S.chat=S.chat.filter((m,i,a)=>!(i&&m.t===a[i-1].t&&m.r===a[i-1].r));log.innerHTML="";if(!S.chat.length)bubble("j","Good "+pod()+", "+A()+". All systems are online. How may I assist you?");else S.chat.slice(-40).forEach(m=>bubble(m.r,m.t))}
+
+/* memory */
+function memCmd(s){let m;s=s.replace(/[\u2018\u2019]/g,"'");
+ if(m=s.match(/^(?:please[, ]+)?(?:remember|note|make a note)(?: that)?[:, ]+(.{3,})$/i)){const t=m[1].replace(/[.!]+$/,"").slice(0,300);if(S.mem.some(x=>x.toLowerCase()===t.toLowerCase()))return"I already have that on file, "+A()+".";S.mem.push(t);save();rmem();return"Noted, "+A()+". I shall remember that."}
+ if(m=s.match(/^(?:please[, ]+)?forget (?:about |that )?(.+)$/i)){const w=m[1].toLowerCase().split(/\W+/).filter(x=>x.length>2);const h=S.mem.filter(x=>w.length&&w.every(k=>x.toLowerCase().includes(k)));if(h.length!==1)return h.length?"Several notes match, "+A()+". Please be more specific.":"I have nothing on file matching that, "+A()+".";S.mem=S.mem.filter(x=>x!==h[0]);save();rmem();return"Done. I have forgotten that, "+A()+"."}
+ if(/^what do you (remember|know) about me/i.test(s))return S.mem.length?"I have "+S.mem.length+" note"+(S.mem.length>1?"s":"")+", "+A()+". "+S.mem.slice(-5).join(". ")+".":"I haven't saved anything yet, "+A()+".";
+ if(m=s.match(/^my name is ([\p{L}' -]{1,30})$/iu)){S.name=m[1].trim();save();$("#sn").value=S.name;return"A pleasure to meet you, "+S.name+"."}
+ if(m=s.match(/^call me ([\p{L}' -]{1,20})$/iu)){S.addr=m[1].trim();save();$("#sa").value=S.addr;tick();return"Very well. I shall address you as "+S.addr+"."}
+ if(/what('?s| is) the time|what time is it/i.test(s))return"It is "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+", "+A()+".";
+ if(/what('?s| is) (the )?(date|day)|what day is it/i.test(s))return"Today is "+new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})+", "+A()+".";
+ return null}
+function rmem(){const b=$("#ml");b.innerHTML="";chips();if(!S.mem.length){const p=document.createElement("p");p.className="nt";p.textContent="Nothing saved yet.";b.appendChild(p)}
+ S.mem.forEach((t,i)=>{const d=document.createElement("div");d.className="mem";const s=document.createElement("span");s.textContent=t;const x=document.createElement("button");x.className="btn x";x.style.padding="8px 12px";x.textContent="✕";x.onclick=()=>{S.mem.splice(i,1);save();rmem()};d.append(s,x);b.appendChild(d)})}
+function addMem(){const v=$("#mi").value.trim();if(v.length<3)return;S.mem.push(v.slice(0,300));$("#mi").value="";save();rmem()}
+$("#ma").onclick=addMem;$("#mi").onkeydown=e=>{if(e.key==="Enter")addMem()};
+$("#mc").onclick=()=>{if(S.mem.length&&confirm("Delete all memories?")){S.mem=[];save();rmem()}};
+$("#mx").onclick=async()=>{const d=JSON.stringify({mem:S.mem,name:S.name,addr:S.addr});try{await navigator.clipboard.writeText(d);alert("Backup copied. Paste it into Notes.")}catch(e){prompt("Copy this backup:",d)}};
+$("#mr").onclick=()=>{const t=prompt("Paste your backup:");if(!t)return;try{const d=JSON.parse(t);(d.mem||[]).forEach(x=>{if(typeof x==="string"&&!S.mem.includes(x))S.mem.push(x)});save();rmem()}catch(e){alert("That isn't a valid backup.")}};
+
+/* AI: WebLLM on this iPhone */
+let eng=null,aiS="off",busy=false,turn=0;
+function aiT(t,p){$("#ais").textContent=t;if(typeof p==="number")$("#bar").style.width=p+"%";chips()}
+function chips(){$("#cAI").textContent=aiS==="ready"?"AI: ONLINE":aiS==="loading"?"AI: LOADING":aiS==="error"?"AI: ERROR":"AI: BASIC MODE";$("#cM").textContent="MEMORY: "+S.mem.length;$("#cV").textContent=SR&&syn?"VOICE: READY":SR?"VOICE: INPUT ONLY":syn?"VOICE: OUTPUT ONLY":"VOICE: UNSUPPORTED"}
+async function loadAI(){if(aiS==="loading")return;if(!navigator.gpu){aiS="error";aiT("WebGPU isn’t available. Update to iOS 26 and check Settings › Apps › Safari › Advanced › Feature Flags › WebGPU. Basic mode stays on.",0);return}
+ aiS="loading";let wake=null;aiT("Checking your iPhone…",0);
+ try{const ad=await navigator.gpu.requestAdapter();if(!ad)throw new Error("No GPU adapter");const f16=!!(ad.features&&ad.features.has("shader-f16"));
+  const lib=await import("https://esm.run/@mlc-ai/web-llm@0.2.79");const ids=lib.prebuiltAppConfig.model_list.map(m=>m.model_id);
+  const c=[S.model+"-q4f16_1-MLC",S.model+"-q4f32_1-MLC"];if(!f16)c.reverse();const id=c.find(x=>ids.includes(x));if(!id)throw new Error("Model not in library");
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen")}catch(e){}
+  eng=await lib.CreateMLCEngine(id,{initProgressCallback:p=>aiT(p.text||"Downloading…",Math.round((p.progress||0)*100))});
+  aiS="ready";S.ai=1;save();aiT("AI online: "+id.replace("-MLC","")+". Running on this iPhone.",100)}
+ catch(e){eng=null;aiS="error";aiT("AI couldn’t start: "+String((e&&e.message)||e).slice(0,160)+" Basic mode is active. If Safari reloaded, choose the Light model.",0)}
+ finally{try{wake&&wake.release()}catch(e){}}}
+$("#ai").onclick=()=>{stop();loadAI()};
+function sys(){const mem=S.mem.length?" Things the user asked you to remember (use naturally, never recite): "+S.mem.slice(-30).join("; ")+".":"";
+ return "You are Sudzai, a polished, dry-witted British AI assistant. Address the user as \""+A()+"\""+(S.name?" (name: "+S.name+")":"")+". Be concise: one to three short sentences unless asked for detail, since replies are spoken aloud. Plain text only, no markdown or emoji. You run on the user's iPhone with no internet, so you cannot browse or control the phone; say so briefly if asked. If unsure of a fact, say so. Now: "+new Date().toLocaleString()+"."+mem}
+const tidy=s=>s.replace(/\*\*|__|`|#+ /g,"").trim();
+async function reply(t,my,on){const loc=memCmd(t);if(loc)return loc;
+ if(!eng||aiS!=="ready")return"My AI module isn't active, "+A()+". Open Settings and tap Download and Activate AI. Meanwhile I can manage the time, date and your memory notes.";
+ for(let i=0;i<60&&busy;i++)await new Promise(r=>setTimeout(r,50));busy=true;
+ try{let h=S.chat.slice(-9).map(m=>({role:m.r==="j"?"assistant":"user",content:m.t}));while(h.length&&h[0].role==="assistant")h.shift();
+  const st=await eng.chat.completions.create({messages:[{role:"system",content:sys()},...h],stream:true,temperature:.7,top_p:.9,max_tokens:220});let o="";
+  for await(const ch of st){if(my!==turn)break;const d=(ch.choices[0]&&ch.choices[0].delta&&ch.choices[0].delta.content)||"";if(d){o+=d;on&&on(tidy(o))}}
+  return tidy(o)||"Apologies, "+A()+", I lost my train of thought."}
+ catch(e){eng=null;aiS="error";aiT("AI stopped unexpectedly. Tap Download and Activate to restart it.",0);return"My apologies, "+A()+". My AI module encountered a fault. You can restart it in Settings."}
+ finally{busy=false}}
+async function send(t){t=t.trim();if(!t)return;add("u",t);const my=++turn;setState("thinking");vs("");const el=bubble("j","…");
+ const o=await reply(t,my,p=>{el.textContent=p;scr()});if(my!==turn){el.remove();return}
+ el.textContent=o;S.chat.push({r:"j",t:o});S.chat=S.chat.slice(-100);save();chips();scr();setState("idle");
+ say(o.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,""),()=>{if(talk&&S.keep)listen()})}
+$("#go").onclick=()=>{const v=$("#in").value;if(!v.trim())return;$("#in").value="";if(syn)syn.cancel();send(v)};
+$("#in").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#go").onclick()}};
+
+/* settings */
+$("#sn").value=S.name;$("#sa").value=S.addr;$("#ss").checked=S.speak;$("#sk").checked=S.keep;$("#smod").value=S.model;
+$("#sn").oninput=e=>{S.name=e.target.value;save()};$("#sa").oninput=e=>{S.addr=e.target.value;save();tick()};
+$("#sv").onchange=e=>{S.voice=e.target.value;save();say("Voice systems are online, "+A()+".")};
+$("#ss").onchange=e=>{S.speak=e.target.checked;save()};$("#sk").onchange=e=>{S.keep=e.target.checked;save()};
+$("#smod").onchange=e=>{S.model=e.target.value;save();aiT("Model changed. Tap Download and Activate to switch.")};
+$("#sc").onclick=()=>{S.chat=[];save();render();chips()};
+render();rmem();chips();
+if(S.ai)setTimeout(loadAI,800);
+</script></body></html>
